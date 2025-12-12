@@ -1,0 +1,198 @@
+<!-- Modern Dashboard Component -->
+<div class="dashboard-wrapper">
+  <!-- Welcome Header -->
+  <div class="welcome-header">
+    <div class="welcome-content">
+      <div class="welcome-text">
+        <h1 class="greeting">Xin chào! 👋</h1>
+        <p class="date-info">
+          <span class="day-name">Thứ Tư</span>,
+          <span class="full-date">11 tháng 12, 2024</span>
+        </p>
+      </div>
+      <div class="header-actions">
+        <button class="btn-action-header">
+          <span class="btn-icon">📅</span>
+          Xem lịch tuần
+        </button>
+        <button class="btn-action-header btn-primary">
+          <span class="btn-icon">➕</span>
+          Thêm lịch mới
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Grid Layout -->
+  <div class="dashboard-grid">
+    <!-- Left Column -->
+    <div class="grid-left">
+      <!-- Quick Stats Cards -->
+      <div class="quick-stats-section">
+        <div class="quick-stat-card" *ngFor="let stat of quickStats" [ngClass]="'stat-' + stat.color">
+          <div class="stat-icon-wrapper">
+            <span class="stat-emoji">{{ stat.icon }}</span>
+          </div>
+          <div class="stat-content">
+            <span class="stat-value">{{ stat.value }}</span>
+            <span class="stat-label">{{ stat.label }}</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Today's Schedule -->
+      <div class="today-schedule-section">
+        <div class="section-header">
+          <h2 class="section-title">
+            <span class="title-icon">📋</span>
+            Lịch học hôm nay
+          </h2>
+          <a href="#" class="view-all-link">Xem tất cả →</a>
+        </div>
+
+        <div class="schedule-timeline">
+          <div class="timeline-item"
+               *ngFor="let schedule of todaySchedules"
+               [ngClass]="'status-' + schedule.status">
+
+            <!-- Timeline Indicator -->
+            <div class="timeline-indicator">
+              <div class="indicator-dot"></div>
+              <div class="indicator-line"></div>
+            </div>
+
+            <!-- Schedule Card -->
+            <div class="timeline-card" [ngClass]="'card-' + schedule.color">
+              <div class="card-time">
+                <span class="time-text">{{ schedule.time }}</span>
+                <span class="status-badge" [ngClass]="'badge-' + schedule.status">
+                  <span *ngIf="schedule.status === 'completed'">Đã xong</span>
+                  <span *ngIf="schedule.status === 'ongoing'">Đang học</span>
+                  <span *ngIf="schedule.status === 'upcoming'">Sắp diễn ra</span>
+                </span>
+              </div>
+              <div class="card-main">
+                <h3 class="card-subject">{{ schedule.subject }}</h3>
+                <div class="card-meta">
+                  <span class="meta-item">
+                    <span class="meta-icon">👨‍🏫</span>
+                    {{ schedule.teacher }}
+                  </span>
+                  <span class="meta-item">
+                    <span class="meta-icon">🏫</span>
+                    {{ schedule.class }}
+                  </span>
+                  <span class="meta-item">
+                    <span class="meta-icon">📍</span>
+                    {{ schedule.room }}
+                  </span>
+                </div>
+              </div>
+              <div class="card-action">
+                <button class="btn-detail">Chi tiết</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right Column -->
+    <div class="grid-right">
+      <!-- Overview Stats -->
+      <div class="overview-section">
+        <h2 class="section-title">
+          <span class="title-icon">📊</span>
+          Tổng quan hệ thống
+        </h2>
+        <div class="overview-cards">
+          <div class="overview-card card-gradient-1">
+            <div class="ov-icon">📅</div>
+            <div class="ov-info">
+              <span class="ov-value">{{ stats.totalSchedules }}</span>
+              <span class="ov-label">Tổng số tiết</span>
+            </div>
+          </div>
+          <div class="overview-card card-gradient-2">
+            <div class="ov-icon">👨‍🏫</div>
+            <div class="ov-info">
+              <span class="ov-value">{{ stats.teachers }}</span>
+              <span class="ov-label">Giáo viên</span>
+            </div>
+          </div>
+          <div class="overview-card card-gradient-3">
+            <div class="ov-icon">👨‍🎓</div>
+            <div class="ov-info">
+              <span class="ov-value">{{ stats.students }}</span>
+              <span class="ov-label">Học sinh</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Notifications -->
+      <div class="notifications-section">
+        <div class="section-header">
+          <h2 class="section-title">
+            <span class="title-icon">🔔</span>
+            Thông báo mới
+          </h2>
+          <span class="notification-badge">3</span>
+        </div>
+
+        <div class="notifications-list">
+          <div class="notification-item"
+               *ngFor="let notif of notifications"
+               [ngClass]="'notif-' + notif.type">
+            <div class="notif-icon">
+              <span>{{ notif.icon }}</span>
+            </div>
+            <div class="notif-content">
+              <h4 class="notif-title">{{ notif.title }}</h4>
+              <p class="notif-message">{{ notif.message }}</p>
+              <span class="notif-time">{{ notif.time }}</span>
+            </div>
+            <button class="notif-action">
+              <span>→</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Actions -->
+      <div class="quick-actions-section">
+        <h2 class="section-title">
+          <span class="title-icon">⚡</span>
+          Truy cập nhanh
+        </h2>
+        <div class="quick-actions-grid">
+          <a href="#" class="quick-action-btn">
+            <span class="qa-icon">📚</span>
+            <span class="qa-label">Môn học</span>
+          </a>
+          <a href="#" class="quick-action-btn">
+            <span class="qa-icon">👨‍🏫</span>
+            <span class="qa-label">Giáo viên</span>
+          </a>
+          <a href="#" class="quick-action-btn">
+            <span class="qa-icon">🏫</span>
+            <span class="qa-label">Lớp học</span>
+          </a>
+          <a href="#" class="quick-action-btn">
+            <span class="qa-icon">⏰</span>
+            <span class="qa-label">Khung giờ</span>
+          </a>
+          <a href="#" class="quick-action-btn">
+            <span class="qa-icon">📖</span>
+            <span class="qa-label">Học kỳ</span>
+          </a>
+          <a href="#" class="quick-action-btn">
+            <span class="qa-icon">📋</span>
+            <span class="qa-label">Báo cáo</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+

@@ -1,0 +1,201 @@
+/* ===================================================================
+   DASHBOARD CARD COMPONENT
+   Reusable stat card with modern gradient design
+   =================================================================== */
+
+:host {
+  display: block;
+}
+
+.card-wrapper {
+  position: relative;
+  padding: 24px;
+  border-radius: 20px;
+  overflow: hidden;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  cursor: pointer;
+}
+
+.card-wrapper:hover {
+  transform: translateY(-6px);
+}
+
+/* Card Background Gradient */
+.card-background {
+  position: absolute;
+  inset: 0;
+  opacity: 0.12;
+  transition: opacity 0.3s ease;
+}
+
+.card-wrapper:hover .card-background {
+  opacity: 0.18;
+}
+
+/* Color Variants */
+.card-blue {
+  background: linear-gradient(135deg, rgba(59, 130, 246, 0.1) 0%, rgba(37, 99, 235, 0.05) 100%);
+  border: 1px solid rgba(59, 130, 246, 0.2);
+}
+.card-blue .card-background { background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%); }
+.card-blue:hover { box-shadow: 0 20px 40px rgba(59, 130, 246, 0.25); }
+.card-blue .card-icon { background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%); }
+.card-blue .card-value { color: #1d4ed8; }
+
+.card-purple {
+  background: linear-gradient(135deg, rgba(139, 92, 246, 0.1) 0%, rgba(124, 58, 237, 0.05) 100%);
+  border: 1px solid rgba(139, 92, 246, 0.2);
+}
+.card-purple .card-background { background: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%); }
+.card-purple:hover { box-shadow: 0 20px 40px rgba(139, 92, 246, 0.25); }
+.card-purple .card-icon { background: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%); }
+.card-purple .card-value { color: #6d28d9; }
+
+.card-green {
+  background: linear-gradient(135deg, rgba(34, 197, 94, 0.1) 0%, rgba(22, 163, 74, 0.05) 100%);
+  border: 1px solid rgba(34, 197, 94, 0.2);
+}
+.card-green .card-background { background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%); }
+.card-green:hover { box-shadow: 0 20px 40px rgba(34, 197, 94, 0.25); }
+.card-green .card-icon { background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%); }
+.card-green .card-value { color: #15803d; }
+
+.card-pink {
+  background: linear-gradient(135deg, rgba(236, 72, 153, 0.1) 0%, rgba(219, 39, 119, 0.05) 100%);
+  border: 1px solid rgba(236, 72, 153, 0.2);
+}
+.card-pink .card-background { background: linear-gradient(135deg, #ec4899 0%, #db2777 100%); }
+.card-pink:hover { box-shadow: 0 20px 40px rgba(236, 72, 153, 0.25); }
+.card-pink .card-icon { background: linear-gradient(135deg, #ec4899 0%, #db2777 100%); }
+.card-pink .card-value { color: #be185d; }
+
+.card-orange {
+  background: linear-gradient(135deg, rgba(249, 115, 22, 0.1) 0%, rgba(234, 88, 12, 0.05) 100%);
+  border: 1px solid rgba(249, 115, 22, 0.2);
+}
+.card-orange .card-background { background: linear-gradient(135deg, #f97316 0%, #ea580c 100%); }
+.card-orange:hover { box-shadow: 0 20px 40px rgba(249, 115, 22, 0.25); }
+.card-orange .card-icon { background: linear-gradient(135deg, #f97316 0%, #ea580c 100%); }
+.card-orange .card-value { color: #c2410c; }
+
+.card-teal {
+  background: linear-gradient(135deg, rgba(20, 184, 166, 0.1) 0%, rgba(13, 148, 136, 0.05) 100%);
+  border: 1px solid rgba(20, 184, 166, 0.2);
+}
+.card-teal .card-background { background: linear-gradient(135deg, #14b8a6 0%, #0d9488 100%); }
+.card-teal:hover { box-shadow: 0 20px 40px rgba(20, 184, 166, 0.25); }
+.card-teal .card-icon { background: linear-gradient(135deg, #14b8a6 0%, #0d9488 100%); }
+.card-teal .card-value { color: #0f766e; }
+
+/* Card Content */
+.card-content {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+  z-index: 1;
+}
+
+.card-icon {
+  width: 60px;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 16px;
+  flex-shrink: 0;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+  transition: transform 0.3s ease;
+}
+
+.card-wrapper:hover .card-icon {
+  transform: scale(1.08) rotate(-5deg);
+}
+
+.icon-emoji {
+  font-size: 28px;
+  filter: grayscale(100%) brightness(200%);
+}
+
+.card-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.card-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: #64748b;
+  margin: 0 0 8px 0;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.card-value {
+  font-size: 36px;
+  font-weight: 800;
+  line-height: 1;
+  margin-bottom: 12px;
+}
+
+.card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.card-trend {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 20px;
+}
+
+.trend-up {
+  color: #059669;
+  background: rgba(16, 185, 129, 0.15);
+}
+
+.trend-down {
+  color: #dc2626;
+  background: rgba(239, 68, 68, 0.15);
+}
+
+.trend-icon {
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.card-link {
+  font-size: 13px;
+  font-weight: 600;
+  color: #6366f1;
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+
+.card-link:hover {
+  color: #4f46e5;
+  text-decoration: underline;
+}
+
+/* Animation */
+@keyframes cardEnter {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.card-wrapper {
+  animation: cardEnter 0.4s ease forwards;
+}
+

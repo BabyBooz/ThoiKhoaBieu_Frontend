@@ -1,0 +1,96 @@
+<!-- Filter Bar Component -->
+<div class="filter-bar-wrapper">
+  <div class="filter-bar">
+    <!-- Search Box -->
+    <div class="search-box">
+      <div class="search-icon">
+        <span>🔍</span>
+      </div>
+      <input
+        type="text"
+        class="search-input"
+        placeholder="Tìm kiếm môn học, giáo viên..."
+        [(ngModel)]="searchTerm"
+        (input)="onSearch()">
+      <button class="search-clear" *ngIf="searchTerm" (click)="searchTerm = ''; onSearch()">
+        <span>✕</span>
+      </button>
+    </div>
+
+    <!-- Filter Dropdowns -->
+    <div class="filter-dropdowns">
+      <!-- Class Filter -->
+      <div class="filter-item">
+        <div class="filter-icon">🏫</div>
+        <select class="filter-select" [(ngModel)]="selectedClass" (change)="onFilterChange()">
+          <option value="">Tất cả lớp</option>
+          <option *ngFor="let cls of classes" [value]="cls.id">{{ cls.name }}</option>
+        </select>
+        <div class="select-arrow">
+          <span>▼</span>
+        </div>
+      </div>
+
+      <!-- Teacher Filter -->
+      <div class="filter-item">
+        <div class="filter-icon">👨‍🏫</div>
+        <select class="filter-select" [(ngModel)]="selectedTeacher" (change)="onFilterChange()">
+          <option value="">Tất cả giáo viên</option>
+          <option *ngFor="let teacher of teachers" [value]="teacher.id">{{ teacher.name }}</option>
+        </select>
+        <div class="select-arrow">
+          <span>▼</span>
+        </div>
+      </div>
+
+      <!-- Semester Filter -->
+      <div class="filter-item">
+        <div class="filter-icon">📖</div>
+        <select class="filter-select" [(ngModel)]="selectedSemester" (change)="onFilterChange()">
+          <option value="">Tất cả học kỳ</option>
+          <option *ngFor="let semester of semesters" [value]="semester.id">{{ semester.name }}</option>
+        </select>
+        <div class="select-arrow">
+          <span>▼</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Filter Actions -->
+    <div class="filter-actions">
+      <button class="btn-clear" (click)="clearFilters()"
+              *ngIf="searchTerm || selectedClass || selectedTeacher || selectedSemester">
+        <span class="btn-icon">🔄</span>
+        Xóa bộ lọc
+      </button>
+      <button class="btn-advanced">
+        <span class="btn-icon">⚙️</span>
+        Nâng cao
+      </button>
+    </div>
+  </div>
+
+  <!-- Active Filters Tags -->
+  <div class="active-filters" *ngIf="selectedClass || selectedTeacher || selectedSemester">
+    <span class="filter-label">Đang lọc:</span>
+
+    <div class="filter-tag" *ngIf="selectedClass">
+      <span class="tag-icon">🏫</span>
+      <span class="tag-text">{{ getClassName(selectedClass) }}</span>
+      <button class="tag-remove" (click)="selectedClass = ''; onFilterChange()">✕</button>
+    </div>
+
+    <div class="filter-tag" *ngIf="selectedTeacher">
+      <span class="tag-icon">👨‍🏫</span>
+      <span class="tag-text">{{ getTeacherName(selectedTeacher) }}</span>
+      <button class="tag-remove" (click)="selectedTeacher = ''; onFilterChange()">✕</button>
+    </div>
+
+    <div class="filter-tag" *ngIf="selectedSemester">
+      <span class="tag-icon">📖</span>
+      <span class="tag-text">{{ getSemesterName(selectedSemester) }}</span>
+      <button class="tag-remove" (click)="selectedSemester = ''; onFilterChange()">✕</button>
+    </div>
+  </div>
+</div>
+

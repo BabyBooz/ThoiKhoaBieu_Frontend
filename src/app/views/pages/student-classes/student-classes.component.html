@@ -1,0 +1,107 @@
+<div class="page-header">
+  <h2>Phân công Học sinh - Lớp học</h2>
+  <button class="btn btn-primary" (click)="openModal()">+ Thêm học sinh vào lớp</button>
+</div>
+
+<!-- Message -->
+<div *ngIf="message" class="alert" [ngClass]="'alert-' + messageType">
+  {{ message }}
+</div>
+
+<!-- Filters -->
+<div class="filters card">
+  <div class="filter-row">
+
+    <div class="filter-group">
+      <label>Lớp học</label>
+      <select class="form-control" [(ngModel)]="selectedClassId" (change)="onFilterChange()">
+        <option [ngValue]="null">-- Tất cả --</option>
+        <option *ngFor="let class of classes" [ngValue]="class.id">
+          {{ class.name }}
+        </option>
+      </select>
+    </div>
+
+    <div class="filter-group">
+      <label>Học sinh</label>
+      <select class="form-control" [(ngModel)]="selectedStudentId" (change)="onFilterChange()">
+        <option [ngValue]="null">-- Tất cả --</option>
+        <option *ngFor="let student of students" [ngValue]="student.id">
+          {{ student.code }} - {{ student.name }}
+        </option>
+      </select>
+    </div>
+
+  </div>
+</div>
+
+<!-- Loading -->
+<div *ngIf="loading" class="loading">Đang tải...</div>
+
+<!-- Table -->
+<table *ngIf="!loading" class="table">
+  <thead>
+  <tr>
+    <th>ID</th>
+    <th>Học sinh</th>
+    <th>Lớp học</th>
+    <th>Thao tác</th>
+  </tr>
+  </thead>
+
+  <tbody>
+  <tr *ngFor="let sc of studentClasses">
+    <td>{{ sc.id }}</td>
+    <td>{{ getStudentName(sc.studentId) }}</td>
+    <td>{{ getClassName(sc.classId) }}</td>
+    <td class="actions">
+      <button class="btn btn-danger" (click)="deleteStudentClass(sc)">Xóa</button>
+    </td>
+  </tr>
+
+  <tr *ngIf="studentClasses.length === 0">
+    <td colspan="4" style="text-align:center;">Không có dữ liệu</td>
+  </tr>
+  </tbody>
+</table>
+
+<!-- MODAL -->
+<div class="modal-overlay" *ngIf="showModal">
+  <div class="modal-content">
+
+    <div class="modal-header">
+      <h3>Thêm học sinh vào lớp</h3>
+      <button class="modal-close" (click)="closeModal()">&times;</button>
+    </div>
+
+    <form [formGroup]="studentClassForm" (ngSubmit)="onSubmit()">
+
+      <div class="form-group">
+        <label>Học sinh</label>
+        <select class="form-control" formControlName="studentId">
+          <option value="">-- Chọn học sinh --</option>
+          <option *ngFor="let student of students" [value]="student.id">
+            {{ student.code }} - {{ student.name }}
+          </option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label>Lớp học</label>
+        <select class="form-control" formControlName="classId">
+          <option value="">-- Chọn lớp --</option>
+          <option *ngFor="let class of classes" [value]="class.id">
+            {{ class.name }}
+          </option>
+        </select>
+      </div>
+
+      <div class="modal-footer">
+        <button type="submit" class="btn btn-primary" [disabled]="studentClassForm.invalid">Thêm mới</button>
+        <button type="button" class="btn btn-secondary" (click)="closeModal()">Hủy</button>
+      </div>
+
+    </form>
+
+  </div>
+</div>

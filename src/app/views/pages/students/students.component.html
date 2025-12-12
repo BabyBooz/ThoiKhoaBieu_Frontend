@@ -1,0 +1,121 @@
+<div class="page-container">
+
+  <!-- Header -->
+  <div class="page-header">
+    <h2>Quản lý Học sinh</h2>
+    <button class="btn btn-primary" (click)="openModal()">+ Thêm học sinh</button>
+  </div>
+
+  <!-- Message -->
+  <div *ngIf="message" class="alert" [ngClass]="'alert-' + messageType">
+    {{ message }}
+  </div>
+
+  <!-- Loading -->
+  <div *ngIf="loading" class="loading">Đang tải...</div>
+
+  <!-- Table -->
+  <table *ngIf="!loading" class="table">
+    <thead>
+    <tr>
+      <th>ID</th>
+      <th>Mã HS</th>
+      <th>Họ tên</th>
+      <th>Email</th>
+      <th>Điện thoại</th>
+      <th>Giới tính</th>
+      <th>Thao tác</th>
+    </tr>
+    </thead>
+
+    <tbody>
+    <tr *ngIf="students.length === 0">
+      <td colspan="7" class="text-center">Không có dữ liệu</td>
+    </tr>
+
+    <tr *ngFor="let student of students">
+      <td>{{ student.id }}</td>
+      <td>{{ student.code }}</td>
+      <td>{{ student.name }}</td>
+      <td>{{ student.email }}</td>
+      <td>{{ student.phone }}</td>
+      <td>{{ student.gender }}</td>
+      <td class="actions">
+        <button class="btn btn-warning" (click)="openModal(student)">Sửa</button>
+        <button class="btn btn-danger" (click)="deleteStudent(student)">Xóa</button>
+      </td>
+    </tr>
+    </tbody>
+  </table>
+
+</div>
+
+<!-- Modal -->
+<div class="modal-overlay" *ngIf="showModal">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h3>{{ editMode ? 'Sửa học sinh' : 'Thêm học sinh' }}</h3>
+      <button class="modal-close" (click)="closeModal()">&times;</button>
+    </div>
+
+    <form [formGroup]="studentForm" (ngSubmit)="onSubmit()">
+      <div class="form-row">
+
+        <!-- Mã học sinh -->
+        <div class="form-group">
+          <label>Mã học sinh</label>
+          <input type="text" class="form-control" formControlName="code" placeholder="VD: HS001">
+        </div>
+
+        <!-- Họ tên -->
+        <div class="form-group">
+          <label>Họ tên</label>
+          <input type="text" class="form-control" formControlName="name">
+        </div>
+
+        <!-- Email -->
+        <div class="form-group">
+          <label>Email</label>
+          <input type="email" class="form-control" formControlName="email">
+        </div>
+
+        <!-- Điện thoại -->
+        <div class="form-group">
+          <label>Điện thoại</label>
+          <input type="text" class="form-control" formControlName="phone">
+        </div>
+
+        <!-- Ngày sinh -->
+        <div class="form-group">
+          <label>Ngày sinh</label>
+          <input type="date" class="form-control" formControlName="dob">
+        </div>
+
+        <!-- Giới tính -->
+        <div class="form-group">
+          <label>Giới tính</label>
+          <select class="form-control" formControlName="gender">
+            <option value="">-- Chọn --</option>
+            <option value="Nam">Nam</option>
+            <option value="Nữ">Nữ</option>
+          </select>
+        </div>
+
+        <!-- Địa chỉ -->
+        <div class="form-group">
+          <label>Địa chỉ</label>
+          <textarea class="form-control" formControlName="address" rows="2"></textarea>
+        </div>
+
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" (click)="closeModal()">Hủy</button>
+        <button type="submit" class="btn btn-primary" [disabled]="studentForm.invalid">
+          {{ editMode ? 'Cập nhật' : 'Thêm mới' }}
+        </button>
+      </div>
+    </form>
+
+  </div>
+</div>

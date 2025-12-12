@@ -1,0 +1,88 @@
+<div class="page-container">
+
+  <!-- Header -->
+  <div class="page-header">
+    <h2>Quản lý Khung giờ học</h2>
+    <button class="btn btn-primary" (click)="openModal()">+ Thêm khung giờ</button>
+  </div>
+
+  <!-- Message -->
+  <div *ngIf="message" class="alert" [ngClass]="'alert-' + messageType">
+    {{ message }}
+  </div>
+
+  <!-- Loading -->
+  <div *ngIf="loading" class="loading">Đang tải...</div>
+
+  <!-- Table -->
+  <table *ngIf="!loading" class="table">
+    <thead>
+    <tr>
+      <th>ID</th>
+      <th>Tiết</th>
+      <th>Giờ bắt đầu</th>
+      <th>Giờ kết thúc</th>
+      <th>Thao tác</th>
+    </tr>
+    </thead>
+
+    <tbody>
+    <tr *ngIf="periodTimes.length === 0">
+      <td colspan="5" style="text-align: center;">Không có dữ liệu</td>
+    </tr>
+
+    <tr *ngFor="let pt of periodTimes">
+      <td>{{ pt.id }}</td>
+      <td>Tiết {{ pt.periodNumber }}</td>
+      <td>{{ pt.startTime }}</td>
+      <td>{{ pt.endTime }}</td>
+      <td class="actions">
+        <button class="btn btn-warning" (click)="openModal(pt)">Sửa</button>
+        <button class="btn btn-danger" (click)="deletePeriodTime(pt)">Xóa</button>
+      </td>
+    </tr>
+    </tbody>
+  </table>
+
+</div>
+
+<!-- Modal -->
+<div class="modal-overlay" *ngIf="showModal">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h3>{{ editMode ? 'Sửa khung giờ' : 'Thêm khung giờ' }}</h3>
+      <button class="modal-close" (click)="closeModal()">&times;</button>
+    </div>
+
+    <form [formGroup]="periodTimeForm" (ngSubmit)="onSubmit()">
+      <div class="form-row">
+
+        <!-- Tiết -->
+        <div class="form-group">
+          <label>Tiết số</label>
+          <input type="number" class="form-control" formControlName="periodNumber" min="1" max="12">
+        </div>
+
+        <!-- Bắt đầu -->
+        <div class="form-group">
+          <label>Giờ bắt đầu</label>
+          <input type="time" class="form-control" formControlName="startTime">
+        </div>
+
+        <!-- Kết thúc -->
+        <div class="form-group">
+          <label>Giờ kết thúc</label>
+          <input type="time" class="form-control" formControlName="endTime">
+        </div>
+
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" (click)="closeModal()">Hủy</button>
+        <button type="submit" class="btn btn-primary" [disabled]="periodTimeForm.invalid">
+          {{ editMode ? 'Cập nhật' : 'Thêm mới' }}
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

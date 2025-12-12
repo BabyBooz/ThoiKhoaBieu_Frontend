@@ -1,0 +1,8 @@
+/* Additional specific styles for subjects page */
+/* Note: Shared styles are loaded globally via angular.json */
+
+.badge-info {
+  font-family: 'Courier New', monospace;
+  font-weight: 700;
+}
+

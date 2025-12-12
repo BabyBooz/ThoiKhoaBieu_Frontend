@@ -1,0 +1,711 @@
+/* ===================================================================
+   TIMETABLE GRID COMPONENT - Premium UI Design
+   Modern, Colorful & Student-Friendly Design
+   =================================================================== */
+
+/* ===== CSS VARIABLES ===== */
+:host {
+  --primary: #6366f1;
+  --primary-light: #818cf8;
+  --primary-dark: #4f46e5;
+
+  --bg-white: #ffffff;
+  --bg-light: #f8fafc;
+  --bg-gray: #f1f5f9;
+
+  --text-primary: #1e293b;
+  --text-secondary: #64748b;
+  --text-muted: #94a3b8;
+
+  --border-light: #e2e8f0;
+  --border-color: #cbd5e1;
+
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.08);
+  --shadow-md: 0 4px 12px rgba(0,0,0,0.1);
+  --shadow-lg: 0 8px 30px rgba(0,0,0,0.12);
+  --shadow-xl: 0 20px 40px rgba(0,0,0,0.15);
+
+  --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ===== WRAPPER ===== */
+.timetable-wrapper {
+  padding: 24px;
+  background: var(--bg-light);
+  min-height: 100vh;
+}
+
+/* ===== HEADER ===== */
+.timetable-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+  padding: 20px 28px;
+  background: var(--bg-white);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-md);
+}
+
+.header-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.timetable-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin: 0;
+}
+
+.title-icon {
+  font-size: 28px;
+}
+
+.current-week {
+  margin: 0;
+  font-size: 14px;
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.btn-nav {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  background: var(--bg-gray);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.btn-nav:hover {
+  background: var(--bg-white);
+  color: var(--primary);
+  border-color: var(--primary-light);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.btn-today {
+  padding: 10px 24px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--bg-white);
+  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+  border: none;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.btn-today:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(99, 102, 241, 0.4);
+}
+
+.nav-icon {
+  font-size: 16px;
+  font-weight: bold;
+}
+
+/* ===== TIMETABLE CONTAINER ===== */
+.timetable-container {
+  background: var(--bg-white);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+}
+
+.timetable-grid {
+  display: flex;
+  flex-direction: column;
+}
+
+/* ===== GRID HEADER ===== */
+.grid-header {
+  display: grid;
+  grid-template-columns: 100px repeat(7, 1fr);
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.time-column-header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px 16px;
+  color: white;
+  font-weight: 600;
+  border-right: 1px solid rgba(255,255,255,0.2);
+}
+
+.period-label {
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.day-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 16px 12px;
+  color: white;
+  border-right: 1px solid rgba(255,255,255,0.15);
+  transition: var(--transition);
+}
+
+.day-header:last-child {
+  border-right: none;
+}
+
+.day-header.today {
+  background: rgba(255,255,255,0.2);
+  position: relative;
+}
+
+.day-header.today::after {
+  content: 'Hôm nay';
+  position: absolute;
+  bottom: 4px;
+  font-size: 10px;
+  padding: 2px 8px;
+  background: #10b981;
+  border-radius: 10px;
+  color: white;
+  font-weight: 600;
+}
+
+.day-name {
+  font-size: 15px;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.day-date {
+  font-size: 12px;
+  opacity: 0.85;
+  font-weight: 500;
+}
+
+/* ===== GRID BODY ===== */
+.grid-body {
+  display: flex;
+  flex-direction: column;
+}
+
+.grid-row {
+  display: grid;
+  grid-template-columns: 100px repeat(7, 1fr);
+  border-bottom: 1px solid var(--border-light);
+}
+
+.grid-row:last-child {
+  border-bottom: none;
+}
+
+/* ===== TIME CELL ===== */
+.time-cell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 8px;
+  background: linear-gradient(180deg, #f8fafc 0%, #f1f5f9 100%);
+  border-right: 1px solid var(--border-light);
+  min-height: 90px;
+}
+
+.period-number {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 4px;
+}
+
+.time-range {
+  font-size: 11px;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+/* ===== SCHEDULE CELL ===== */
+.schedule-cell {
+  position: relative;
+  min-height: 90px;
+  padding: 6px;
+  border-right: 1px solid var(--border-light);
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.schedule-cell:last-child {
+  border-right: none;
+}
+
+.schedule-cell:hover {
+  background: rgba(99, 102, 241, 0.04);
+}
+
+.schedule-cell.today-column {
+  background: rgba(99, 102, 241, 0.03);
+}
+
+.schedule-cell.today-column:hover {
+  background: rgba(99, 102, 241, 0.08);
+}
+
+/* ===== SCHEDULE CARD ===== */
+.schedule-card {
+  position: relative;
+  height: 100%;
+  padding: 10px 12px;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: var(--transition);
+  overflow: hidden;
+}
+
+.schedule-card::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  border-radius: var(--radius-md) 0 0 var(--radius-md);
+}
+
+.schedule-card:hover {
+  transform: translateY(-2px) scale(1.02);
+  box-shadow: var(--shadow-lg);
+}
+
+.card-content {
+  position: relative;
+  z-index: 1;
+}
+
+.subject-name {
+  font-size: 13px;
+  font-weight: 700;
+  margin: 0 0 6px 0;
+  line-height: 1.3;
+}
+
+.card-details {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.teacher-name,
+.room-name {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.icon-teacher,
+.icon-room {
+  font-size: 10px;
+}
+
+/* ===== CARD COLORS ===== */
+.card-blue {
+  background: linear-gradient(135deg, rgba(59, 130, 246, 0.15) 0%, rgba(37, 99, 235, 0.1) 100%);
+  border: 1px solid rgba(59, 130, 246, 0.3);
+}
+.card-blue::before { background: #3b82f6; }
+.card-blue .subject-name { color: #1d4ed8; }
+.card-blue .teacher-name,
+.card-blue .room-name { color: #3b82f6; }
+
+.card-purple {
+  background: linear-gradient(135deg, rgba(139, 92, 246, 0.15) 0%, rgba(124, 58, 237, 0.1) 100%);
+  border: 1px solid rgba(139, 92, 246, 0.3);
+}
+.card-purple::before { background: #8b5cf6; }
+.card-purple .subject-name { color: #6d28d9; }
+.card-purple .teacher-name,
+.card-purple .room-name { color: #7c3aed; }
+
+.card-green {
+  background: linear-gradient(135deg, rgba(34, 197, 94, 0.15) 0%, rgba(22, 163, 74, 0.1) 100%);
+  border: 1px solid rgba(34, 197, 94, 0.3);
+}
+.card-green::before { background: #22c55e; }
+.card-green .subject-name { color: #15803d; }
+.card-green .teacher-name,
+.card-green .room-name { color: #16a34a; }
+
+.card-pink {
+  background: linear-gradient(135deg, rgba(236, 72, 153, 0.15) 0%, rgba(219, 39, 119, 0.1) 100%);
+  border: 1px solid rgba(236, 72, 153, 0.3);
+}
+.card-pink::before { background: #ec4899; }
+.card-pink .subject-name { color: #be185d; }
+.card-pink .teacher-name,
+.card-pink .room-name { color: #db2777; }
+
+.card-orange {
+  background: linear-gradient(135deg, rgba(249, 115, 22, 0.15) 0%, rgba(234, 88, 12, 0.1) 100%);
+  border: 1px solid rgba(249, 115, 22, 0.3);
+}
+.card-orange::before { background: #f97316; }
+.card-orange .subject-name { color: #c2410c; }
+.card-orange .teacher-name,
+.card-orange .room-name { color: #ea580c; }
+
+.card-teal {
+  background: linear-gradient(135deg, rgba(20, 184, 166, 0.15) 0%, rgba(13, 148, 136, 0.1) 100%);
+  border: 1px solid rgba(20, 184, 166, 0.3);
+}
+.card-teal::before { background: #14b8a6; }
+.card-teal .subject-name { color: #0f766e; }
+.card-teal .teacher-name,
+.card-teal .room-name { color: #0d9488; }
+
+.card-amber {
+  background: linear-gradient(135deg, rgba(245, 158, 11, 0.15) 0%, rgba(217, 119, 6, 0.1) 100%);
+  border: 1px solid rgba(245, 158, 11, 0.3);
+}
+.card-amber::before { background: #f59e0b; }
+.card-amber .subject-name { color: #b45309; }
+.card-amber .teacher-name,
+.card-amber .room-name { color: #d97706; }
+
+.card-cyan {
+  background: linear-gradient(135deg, rgba(6, 182, 212, 0.15) 0%, rgba(8, 145, 178, 0.1) 100%);
+  border: 1px solid rgba(6, 182, 212, 0.3);
+}
+.card-cyan::before { background: #06b6d4; }
+.card-cyan .subject-name { color: #0e7490; }
+.card-cyan .teacher-name,
+.card-cyan .room-name { color: #0891b2; }
+
+.card-indigo {
+  background: linear-gradient(135deg, rgba(99, 102, 241, 0.15) 0%, rgba(79, 70, 229, 0.1) 100%);
+  border: 1px solid rgba(99, 102, 241, 0.3);
+}
+.card-indigo::before { background: #6366f1; }
+.card-indigo .subject-name { color: #4338ca; }
+.card-indigo .teacher-name,
+.card-indigo .room-name { color: #4f46e5; }
+
+.card-red {
+  background: linear-gradient(135deg, rgba(239, 68, 68, 0.15) 0%, rgba(220, 38, 38, 0.1) 100%);
+  border: 1px solid rgba(239, 68, 68, 0.3);
+}
+.card-red::before { background: #ef4444; }
+.card-red .subject-name { color: #b91c1c; }
+.card-red .teacher-name,
+.card-red .room-name { color: #dc2626; }
+
+.card-slate {
+  background: linear-gradient(135deg, rgba(100, 116, 139, 0.15) 0%, rgba(71, 85, 105, 0.1) 100%);
+  border: 1px solid rgba(100, 116, 139, 0.3);
+}
+.card-slate::before { background: #64748b; }
+.card-slate .subject-name { color: #334155; }
+.card-slate .teacher-name,
+.card-slate .room-name { color: #475569; }
+
+/* ===== CARD ACTIONS ===== */
+.card-actions {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  display: flex;
+  gap: 4px;
+  opacity: 0;
+  transform: translateY(-5px);
+  transition: var(--transition);
+}
+
+.schedule-card:hover .card-actions {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.btn-action {
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  border: none;
+  background: rgba(255,255,255,0.9);
+  cursor: pointer;
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: var(--transition);
+  box-shadow: var(--shadow-sm);
+}
+
+.btn-action:hover {
+  transform: scale(1.15);
+}
+
+.btn-edit:hover {
+  background: #fef3c7;
+}
+
+.btn-delete:hover {
+  background: #fee2e2;
+}
+
+/* ===== EMPTY INDICATOR ===== */
+.empty-indicator {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  opacity: 0;
+  transition: var(--transition);
+}
+
+.schedule-cell:hover .empty-indicator {
+  opacity: 1;
+}
+
+.add-icon {
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  font-weight: 300;
+  color: var(--primary);
+  background: rgba(99, 102, 241, 0.1);
+  border: 2px dashed var(--primary-light);
+  border-radius: var(--radius-md);
+  transition: var(--transition);
+}
+
+.schedule-cell:hover .add-icon {
+  background: rgba(99, 102, 241, 0.15);
+  transform: scale(1.1);
+}
+
+/* ===== LEGEND ===== */
+.timetable-legend {
+  margin-top: 24px;
+  padding: 20px 24px;
+  background: var(--bg-white);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-md);
+}
+
+.legend-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin: 0 0 16px 0;
+}
+
+.legend-items {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.legend-color {
+  width: 24px;
+  height: 16px;
+  border-radius: 4px;
+}
+
+.legend-color.card-blue { background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%); }
+.legend-color.card-purple { background: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%); }
+.legend-color.card-green { background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%); }
+.legend-color.card-pink { background: linear-gradient(135deg, #ec4899 0%, #db2777 100%); }
+.legend-color.card-orange { background: linear-gradient(135deg, #f97316 0%, #ea580c 100%); }
+.legend-color.card-teal { background: linear-gradient(135deg, #14b8a6 0%, #0d9488 100%); }
+.legend-color.card-red { background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%); }
+.legend-color.card-slate { background: linear-gradient(135deg, #64748b 0%, #475569 100%); }
+
+.legend-label {
+  font-size: 13px;
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+/* ===== RESPONSIVE DESIGN ===== */
+@media (max-width: 1200px) {
+  .grid-header,
+  .grid-row {
+    grid-template-columns: 80px repeat(7, 1fr);
+  }
+
+  .day-name {
+    font-size: 13px;
+  }
+
+  .subject-name {
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 992px) {
+  .timetable-header {
+    flex-direction: column;
+    gap: 16px;
+    text-align: center;
+  }
+
+  .header-actions {
+    justify-content: center;
+  }
+
+  .grid-header,
+  .grid-row {
+    grid-template-columns: 70px repeat(7, 1fr);
+  }
+
+  .time-cell {
+    padding: 8px 4px;
+  }
+
+  .period-number {
+    font-size: 12px;
+  }
+
+  .time-range {
+    font-size: 9px;
+  }
+
+  .day-header.today::after {
+    display: none;
+  }
+}
+
+@media (max-width: 768px) {
+  .timetable-wrapper {
+    padding: 12px;
+  }
+
+  .timetable-container {
+    overflow-x: auto;
+  }
+
+  .timetable-grid {
+    min-width: 700px;
+  }
+
+  .grid-header,
+  .grid-row {
+    grid-template-columns: 60px repeat(7, minmax(80px, 1fr));
+  }
+
+  .schedule-card {
+    padding: 6px 8px;
+  }
+
+  .subject-name {
+    font-size: 11px;
+  }
+
+  .teacher-name,
+  .room-name {
+    font-size: 9px;
+  }
+
+  .legend-items {
+    gap: 12px;
+  }
+
+  .legend-label {
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 480px) {
+  .header-actions {
+    flex-wrap: wrap;
+  }
+
+  .btn-nav {
+    padding: 8px 12px;
+    font-size: 12px;
+  }
+
+  .btn-today {
+    padding: 8px 16px;
+    font-size: 12px;
+  }
+
+  .timetable-title {
+    font-size: 18px;
+  }
+
+  .legend-items {
+    gap: 8px;
+  }
+
+  .legend-item {
+    flex: 0 0 calc(50% - 4px);
+  }
+}
+
+/* ===== ANIMATIONS ===== */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.schedule-card {
+  animation: fadeIn 0.3s ease forwards;
+}
+
+.grid-row:nth-child(1) .schedule-card { animation-delay: 0.05s; }
+.grid-row:nth-child(2) .schedule-card { animation-delay: 0.1s; }
+.grid-row:nth-child(3) .schedule-card { animation-delay: 0.15s; }
+.grid-row:nth-child(4) .schedule-card { animation-delay: 0.2s; }
+.grid-row:nth-child(5) .schedule-card { animation-delay: 0.25s; }
+.grid-row:nth-child(6) .schedule-card { animation-delay: 0.3s; }
+.grid-row:nth-child(7) .schedule-card { animation-delay: 0.35s; }
+.grid-row:nth-child(8) .schedule-card { animation-delay: 0.4s; }
+.grid-row:nth-child(9) .schedule-card { animation-delay: 0.45s; }
+.grid-row:nth-child(10) .schedule-card { animation-delay: 0.5s; }
+

@@ -1,0 +1,260 @@
+/* ===================================================================
+   TIMETABLE CELL COMPONENT
+   Individual schedule cell with modern card design
+   =================================================================== */
+
+:host {
+  display: block;
+  height: 100%;
+}
+
+.cell-wrapper {
+  height: 100%;
+  min-height: 85px;
+  padding: 5px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border-radius: 8px;
+}
+
+.cell-wrapper:hover {
+  background: rgba(99, 102, 241, 0.05);
+}
+
+.cell-wrapper.today {
+  background: rgba(99, 102, 241, 0.03);
+}
+
+.cell-wrapper.today:hover {
+  background: rgba(99, 102, 241, 0.08);
+}
+
+/* ===== SCHEDULE CARD ===== */
+.schedule-card {
+  position: relative;
+  height: 100%;
+  padding: 10px 12px;
+  border-radius: 12px;
+  overflow: hidden;
+  transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.schedule-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.15);
+}
+
+/* Card Indicator - Left border */
+.card-indicator {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  border-radius: 12px 0 0 12px;
+}
+
+/* Card Body */
+.card-body {
+  position: relative;
+  z-index: 1;
+}
+
+.subject-name {
+  font-size: 13px;
+  font-weight: 700;
+  margin: 0 0 8px 0;
+  line-height: 1.3;
+  padding-right: 40px;
+}
+
+.card-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.info-item {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.info-icon {
+  font-size: 10px;
+  opacity: 0.8;
+}
+
+/* ===== CARD COLOR VARIANTS ===== */
+/* Blue */
+.card-blue {
+  background: linear-gradient(135deg, rgba(59, 130, 246, 0.12) 0%, rgba(37, 99, 235, 0.08) 100%);
+  border: 1px solid rgba(59, 130, 246, 0.25);
+}
+.card-blue .card-indicator { background: linear-gradient(180deg, #3b82f6 0%, #2563eb 100%); }
+.card-blue .subject-name { color: #1d4ed8; }
+.card-blue .info-item { color: #3b82f6; }
+.card-blue:hover { box-shadow: 0 12px 24px rgba(59, 130, 246, 0.25); }
+
+/* Purple */
+.card-purple {
+  background: linear-gradient(135deg, rgba(139, 92, 246, 0.12) 0%, rgba(124, 58, 237, 0.08) 100%);
+  border: 1px solid rgba(139, 92, 246, 0.25);
+}
+.card-purple .card-indicator { background: linear-gradient(180deg, #8b5cf6 0%, #7c3aed 100%); }
+.card-purple .subject-name { color: #6d28d9; }
+.card-purple .info-item { color: #7c3aed; }
+.card-purple:hover { box-shadow: 0 12px 24px rgba(139, 92, 246, 0.25); }
+
+/* Green */
+.card-green {
+  background: linear-gradient(135deg, rgba(34, 197, 94, 0.12) 0%, rgba(22, 163, 74, 0.08) 100%);
+  border: 1px solid rgba(34, 197, 94, 0.25);
+}
+.card-green .card-indicator { background: linear-gradient(180deg, #22c55e 0%, #16a34a 100%); }
+.card-green .subject-name { color: #15803d; }
+.card-green .info-item { color: #16a34a; }
+.card-green:hover { box-shadow: 0 12px 24px rgba(34, 197, 94, 0.25); }
+
+/* Pink */
+.card-pink {
+  background: linear-gradient(135deg, rgba(236, 72, 153, 0.12) 0%, rgba(219, 39, 119, 0.08) 100%);
+  border: 1px solid rgba(236, 72, 153, 0.25);
+}
+.card-pink .card-indicator { background: linear-gradient(180deg, #ec4899 0%, #db2777 100%); }
+.card-pink .subject-name { color: #be185d; }
+.card-pink .info-item { color: #db2777; }
+.card-pink:hover { box-shadow: 0 12px 24px rgba(236, 72, 153, 0.25); }
+
+/* Orange */
+.card-orange {
+  background: linear-gradient(135deg, rgba(249, 115, 22, 0.12) 0%, rgba(234, 88, 12, 0.08) 100%);
+  border: 1px solid rgba(249, 115, 22, 0.25);
+}
+.card-orange .card-indicator { background: linear-gradient(180deg, #f97316 0%, #ea580c 100%); }
+.card-orange .subject-name { color: #c2410c; }
+.card-orange .info-item { color: #ea580c; }
+.card-orange:hover { box-shadow: 0 12px 24px rgba(249, 115, 22, 0.25); }
+
+/* Teal */
+.card-teal {
+  background: linear-gradient(135deg, rgba(20, 184, 166, 0.12) 0%, rgba(13, 148, 136, 0.08) 100%);
+  border: 1px solid rgba(20, 184, 166, 0.25);
+}
+.card-teal .card-indicator { background: linear-gradient(180deg, #14b8a6 0%, #0d9488 100%); }
+.card-teal .subject-name { color: #0f766e; }
+.card-teal .info-item { color: #0d9488; }
+.card-teal:hover { box-shadow: 0 12px 24px rgba(20, 184, 166, 0.25); }
+
+/* Red */
+.card-red {
+  background: linear-gradient(135deg, rgba(239, 68, 68, 0.12) 0%, rgba(220, 38, 38, 0.08) 100%);
+  border: 1px solid rgba(239, 68, 68, 0.25);
+}
+.card-red .card-indicator { background: linear-gradient(180deg, #ef4444 0%, #dc2626 100%); }
+.card-red .subject-name { color: #b91c1c; }
+.card-red .info-item { color: #dc2626; }
+.card-red:hover { box-shadow: 0 12px 24px rgba(239, 68, 68, 0.25); }
+
+/* ===== HOVER ACTIONS ===== */
+.card-hover-actions {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  display: flex;
+  gap: 4px;
+  opacity: 0;
+  transform: translateY(-5px);
+  transition: all 0.25s ease;
+}
+
+.schedule-card:hover .card-hover-actions {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.action-btn {
+  width: 26px;
+  height: 26px;
+  border-radius: 8px;
+  border: none;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(4px);
+  cursor: pointer;
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.action-btn:hover {
+  transform: scale(1.15);
+}
+
+.edit-btn:hover {
+  background: #fef3c7;
+  box-shadow: 0 4px 12px rgba(245, 158, 11, 0.3);
+}
+
+.delete-btn:hover {
+  background: #fee2e2;
+  box-shadow: 0 4px 12px rgba(239, 68, 68, 0.3);
+}
+
+/* ===== EMPTY STATE ===== */
+.empty-state {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  opacity: 0;
+  transition: all 0.3s ease;
+}
+
+.cell-wrapper:hover .empty-state {
+  opacity: 1;
+}
+
+.add-button {
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(99, 102, 241, 0.08);
+  border: 2px dashed rgba(99, 102, 241, 0.4);
+  border-radius: 12px;
+  transition: all 0.3s ease;
+}
+
+.cell-wrapper:hover .add-button {
+  background: rgba(99, 102, 241, 0.12);
+  transform: scale(1.1);
+}
+
+.plus-icon {
+  font-size: 24px;
+  font-weight: 300;
+  color: #6366f1;
+}
+
+/* ===== ANIMATION ===== */
+@keyframes cardFadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.schedule-card {
+  animation: cardFadeIn 0.3s ease forwards;
+}
+

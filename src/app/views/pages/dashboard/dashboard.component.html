@@ -1,0 +1,197 @@
+<div class="page-container">
+  <!-- Page Header -->
+  <div class="page-header">
+    <h2>Bảng điều khiển</h2>
+  </div>
+
+  <!-- Loading Spinner -->
+  <div *ngIf="loading" class="loading">Đang tải dữ liệu...</div>
+
+  <!-- Stats Grid -->
+  <div *ngIf="!loading" class="stats-grid">
+    <div class="stat-card">
+      <div class="stat-icon" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+        📅
+      </div>
+      <div class="stat-info">
+        <h3>Thời khóa biểu</h3>
+        <p class="stat-number">{{ stats.schedules }}</p>
+        <a routerLink="/schedules" class="stat-link">Xem chi tiết →</a>
+      </div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-icon" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
+        👨‍🏫
+      </div>
+      <div class="stat-info">
+        <h3>Giáo viên</h3>
+        <p class="stat-number">{{ stats.teachers }}</p>
+        <a routerLink="/teachers" class="stat-link">Xem chi tiết →</a>
+      </div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-icon" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">
+        👨‍🎓
+      </div>
+      <div class="stat-info">
+        <h3>Học sinh</h3>
+        <p class="stat-number">{{ stats.students }}</p>
+        <a routerLink="/students" class="stat-link">Xem chi tiết →</a>
+      </div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-icon" style="background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);">
+        📚
+      </div>
+      <div class="stat-info">
+        <h3>Môn học</h3>
+        <p class="stat-number">{{ stats.subjects }}</p>
+        <a routerLink="/subjects" class="stat-link">Xem chi tiết →</a>
+      </div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-icon" style="background: linear-gradient(135deg, #30cfd0 0%, #330867 100%);">
+        🏫
+      </div>
+      <div class="stat-info">
+        <h3>Lớp học</h3>
+        <p class="stat-number">{{ stats.classes }}</p>
+        <a routerLink="/classes" class="stat-link">Xem chi tiết →</a>
+      </div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-icon" style="background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);">
+        ⏰
+      </div>
+      <div class="stat-info">
+        <h3>Tiết học</h3>
+        <p class="stat-number">{{ stats.periodTimes }}</p>
+        <a routerLink="/period-times" class="stat-link">Xem chi tiết →</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Quick Actions Section -->
+  <div class="quick-actions-section">
+    <h3 style="font-size: 24px; margin-bottom: 20px; color: #1f2937;">
+      ⚡ Truy cập nhanh
+    </h3>
+    <div class="action-grid">
+      <a routerLink="/years" class="action-btn">
+        <div class="action-icon">📅</div>
+        <div class="action-text">
+          <div class="action-title">Quản lý Năm học</div>
+          <div class="action-desc">Thêm, sửa, xóa năm học</div>
+        </div>
+      </a>
+
+      <a routerLink="/semesters" class="action-btn">
+        <div class="action-icon">📖</div>
+        <div class="action-text">
+          <div class="action-title">Quản lý Học kỳ</div>
+          <div class="action-desc">Thiết lập các học kỳ</div>
+        </div>
+      </a>
+
+      <a routerLink="/schedules" class="action-btn">
+        <div class="action-icon">📋</div>
+        <div class="action-text">
+          <div class="action-title">Xếp thời khóa biểu</div>
+          <div class="action-desc">Tạo và quản lý TKB</div>
+        </div>
+      </a>
+
+      <a routerLink="/teacher-subjects" class="action-btn">
+        <div class="action-icon">👨‍🏫</div>
+        <div class="action-text">
+          <div class="action-title">Phân công giảng dạy</div>
+          <div class="action-desc">Gán môn cho giáo viên</div>
+        </div>
+      </a>
+
+      <a routerLink="/student-classes" class="action-btn">
+        <div class="action-icon">👥</div>
+        <div class="action-text">
+          <div class="action-title">Phân lớp học sinh</div>
+          <div class="action-desc">Xếp học sinh vào lớp</div>
+        </div>
+      </a>
+
+      <a routerLink="/period-times" class="action-btn">
+        <div class="action-icon">⏰</div>
+        <div class="action-text">
+          <div class="action-title">Quản lý Tiết học</div>
+          <div class="action-desc">Thiết lập khung giờ</div>
+        </div>
+      </a>
+    </div>
+  </div>
+
+  <!-- Welcome Section -->
+  <div class="welcome-section">
+    <div class="welcome-header">
+      <div style="font-size: 64px; margin-bottom: 20px;">🎓</div>
+      <h3>Chào mừng đến với Hệ thống Quản lý Thời khóa biểu</h3>
+      <p class="welcome-desc">
+        Giải pháp toàn diện giúp nhà trường quản lý và sắp xếp thời khóa biểu một cách hiệu quả,
+        tiện lợi và chuyên nghiệp.
+      </p>
+    </div>
+
+    <div class="feature-grid">
+      <div class="feature-item">
+        <div class="feature-icon">✓</div>
+        <div class="feature-text">
+          <div class="feature-title">Quản lý thông tin</div>
+          <div class="feature-desc">Quản lý giáo viên, học sinh, lớp học một cách dễ dàng</div>
+        </div>
+      </div>
+
+      <div class="feature-item">
+        <div class="feature-icon">✓</div>
+        <div class="feature-text">
+          <div class="feature-title">Phân công giảng dạy</div>
+          <div class="feature-desc">Gán môn học cho giáo viên phù hợp</div>
+        </div>
+      </div>
+
+      <div class="feature-item">
+        <div class="feature-icon">✓</div>
+        <div class="feature-text">
+          <div class="feature-title">Xếp TKB thông minh</div>
+          <div class="feature-desc">Sắp xếp thời khóa biểu tự động và thủ công</div>
+        </div>
+      </div>
+
+      <div class="feature-item">
+        <div class="feature-icon">✓</div>
+        <div class="feature-text">
+          <div class="feature-title">Theo dõi lịch dạy</div>
+          <div class="feature-desc">Xem lịch giảng dạy theo giáo viên và lớp</div>
+        </div>
+      </div>
+
+      <div class="feature-item">
+        <div class="feature-icon">✓</div>
+        <div class="feature-text">
+          <div class="feature-title">Quản lý năm học</div>
+          <div class="feature-desc">Thiết lập năm học, học kỳ và tiết học</div>
+        </div>
+      </div>
+
+      <div class="feature-item">
+        <div class="feature-icon">✓</div>
+        <div class="feature-text">
+          <div class="feature-title">Giao diện hiện đại</div>
+          <div class="feature-desc">Thiết kế đẹp mắt, dễ sử dụng</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+

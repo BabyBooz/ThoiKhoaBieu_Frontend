@@ -1,0 +1,135 @@
+<!-- Weekly Timetable Grid Component -->
+<div class="timetable-wrapper">
+  <!-- Header với ngày hiện tại -->
+  <div class="timetable-header">
+    <div class="header-info">
+      <h2 class="timetable-title">
+        <span class="title-icon">📅</span>
+        Thời khóa biểu tuần
+      </h2>
+      <p class="current-week">Tuần 15 • 09/12 - 15/12/2024</p>
+    </div>
+    <div class="header-actions">
+      <button class="btn-nav btn-prev">
+        <span class="nav-icon">←</span>
+        Tuần trước
+      </button>
+      <button class="btn-today">Hôm nay</button>
+      <button class="btn-nav btn-next">
+        Tuần sau
+        <span class="nav-icon">→</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Timetable Grid -->
+  <div class="timetable-container">
+    <div class="timetable-grid">
+      <!-- Header Row - Days of Week -->
+      <div class="grid-header">
+        <div class="time-column-header">
+          <span class="period-label">Tiết</span>
+        </div>
+        <div class="day-header" *ngFor="let day of daysOfWeek"
+             [class.today]="day.value === 4">
+          <span class="day-name">{{ day.label }}</span>
+          <span class="day-date">{{ day.value + 7 }}/12</span>
+        </div>
+      </div>
+
+      <!-- Body - Periods & Schedule Cells -->
+      <div class="grid-body">
+        <div class="grid-row" *ngFor="let period of periods">
+          <!-- Time Column -->
+          <div class="time-cell">
+            <span class="period-number">Tiết {{ period }}</span>
+            <span class="time-range" *ngIf="getPeriodTime(period)">
+              {{ getPeriodTime(period)?.start }} - {{ getPeriodTime(period)?.end }}
+            </span>
+          </div>
+
+          <!-- Schedule Cells for each day -->
+          <div class="schedule-cell"
+               *ngFor="let day of daysOfWeek"
+               [class.has-schedule]="getScheduleAt(day.value, period)"
+               [class.today-column]="day.value === 4"
+               (click)="onCellClick(day.value, period)">
+
+            <!-- Schedule Card -->
+            <div class="schedule-card"
+                 *ngIf="getScheduleAt(day.value, period)"
+                 [attr.data-color]="getScheduleAt(day.value, period)?.color"
+                 [ngClass]="'card-' + getScheduleAt(day.value, period)?.color"
+                 (click)="onScheduleClick(getScheduleAt(day.value, period), $event)">
+
+              <div class="card-content">
+                <h4 class="subject-name">{{ getScheduleAt(day.value, period)?.subject }}</h4>
+                <div class="card-details">
+                  <span class="teacher-name">
+                    <i class="icon-teacher">👨‍🏫</i>
+                    {{ getScheduleAt(day.value, period)?.teacher }}
+                  </span>
+                  <span class="room-name">
+                    <i class="icon-room">📍</i>
+                    {{ getScheduleAt(day.value, period)?.room }}
+                  </span>
+                </div>
+              </div>
+
+              <!-- Action buttons on hover -->
+              <div class="card-actions">
+                <button class="btn-action btn-edit" title="Sửa">✏️</button>
+                <button class="btn-action btn-delete" title="Xóa">🗑️</button>
+              </div>
+            </div>
+
+            <!-- Empty Cell Indicator -->
+            <div class="empty-indicator" *ngIf="!getScheduleAt(day.value, period)">
+              <span class="add-icon">+</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Legend -->
+  <div class="timetable-legend">
+    <h4 class="legend-title">Chú thích môn học</h4>
+    <div class="legend-items">
+      <div class="legend-item">
+        <span class="legend-color card-blue"></span>
+        <span class="legend-label">Toán học</span>
+      </div>
+      <div class="legend-item">
+        <span class="legend-color card-purple"></span>
+        <span class="legend-label">Vật lý</span>
+      </div>
+      <div class="legend-item">
+        <span class="legend-color card-green"></span>
+        <span class="legend-label">Hóa học</span>
+      </div>
+      <div class="legend-item">
+        <span class="legend-color card-pink"></span>
+        <span class="legend-label">Ngữ văn</span>
+      </div>
+      <div class="legend-item">
+        <span class="legend-color card-orange"></span>
+        <span class="legend-label">Tiếng Anh</span>
+      </div>
+      <div class="legend-item">
+        <span class="legend-color card-teal"></span>
+        <span class="legend-label">Sinh học</span>
+      </div>
+      <div class="legend-item">
+        <span class="legend-color card-red"></span>
+        <span class="legend-label">Thể dục</span>
+      </div>
+      <div class="legend-item">
+        <span class="legend-color card-slate"></span>
+        <span class="legend-label">Tin học</span>
+      </div>
+    </div>
+  </div>
+</div>
+

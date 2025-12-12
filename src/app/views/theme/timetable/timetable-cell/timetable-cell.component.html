@@ -1,0 +1,48 @@
+<!-- Timetable Cell Component -->
+<div class="cell-wrapper"
+     [class.has-schedule]="schedule"
+     [class.today]="isToday"
+     (click)="onCellClick()">
+
+  <!-- Schedule Card -->
+  <div class="schedule-card"
+       *ngIf="schedule"
+       [ngClass]="'card-' + (schedule.color || 'blue')">
+
+    <!-- Card Indicator -->
+    <div class="card-indicator"></div>
+
+    <!-- Card Content -->
+    <div class="card-body">
+      <h4 class="subject-name">{{ schedule.subject }}</h4>
+      <div class="card-info">
+        <span class="info-item teacher">
+          <span class="info-icon">👨‍🏫</span>
+          {{ schedule.teacher }}
+        </span>
+        <span class="info-item room">
+          <span class="info-icon">📍</span>
+          {{ schedule.room }}
+        </span>
+      </div>
+    </div>
+
+    <!-- Hover Actions -->
+    <div class="card-hover-actions">
+      <button class="action-btn edit-btn" (click)="onEditClick($event)" title="Chỉnh sửa">
+        <span>✏️</span>
+      </button>
+      <button class="action-btn delete-btn" (click)="onDeleteClick($event)" title="Xóa">
+        <span>🗑️</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Empty State -->
+  <div class="empty-state" *ngIf="!schedule">
+    <div class="add-button">
+      <span class="plus-icon">+</span>
+    </div>
+  </div>
+</div>
+

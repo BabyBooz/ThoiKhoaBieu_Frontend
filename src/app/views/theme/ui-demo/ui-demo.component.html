@@ -1,0 +1,164 @@
+<div class="ui-demo-container">
+  <h1>UI Components Demo</h1>
+  <p class="subtitle">Trang demo các component UI được sử dụng trong hệ thống</p>
+
+  <!-- Section: Buttons -->
+  <section class="demo-section">
+    <h2>Buttons</h2>
+    <div class="demo-row">
+      <button class="btn btn-primary">Primary</button>
+      <button class="btn btn-secondary">Secondary</button>
+      <button class="btn btn-success">Success</button>
+      <button class="btn btn-warning">Warning</button>
+      <button class="btn btn-danger">Danger</button>
+    </div>
+  </section>
+
+  <!-- Section: Alerts -->
+  <section class="demo-section">
+    <h2>Alerts</h2>
+    <div class="alert alert-success">Thao tác thành công!</div>
+    <div class="alert alert-danger">Có lỗi xảy ra!</div>
+    <div class="alert alert-warning">Cảnh báo: Dữ liệu chưa được lưu</div>
+  </section>
+
+  <!-- Section: Filter Bar -->
+  <section class="demo-section">
+    <h2>Filter Bar</h2>
+    <app-filter-bar
+      [classes]="mockClasses"
+      [teachers]="mockTeachers"
+      [semesters]="mockSemesters"
+      (filterChange)="onFilterChange($event)"
+      (searchChange)="onSearch($event)">
+    </app-filter-bar>
+  </section>
+
+  <!-- Section: Modal -->
+  <section class="demo-section">
+    <h2>Modal</h2>
+    <div class="demo-row">
+      <button class="btn btn-primary" (click)="openViewModal()">Xem chi tiết</button>
+      <button class="btn btn-warning" (click)="openEditModal()">Chỉnh sửa</button>
+      <button class="btn btn-success" (click)="openAddModal()">Thêm mới</button>
+    </div>
+  </section>
+
+  <!-- Section: Cards -->
+  <section class="demo-section">
+    <h2>Dashboard Cards</h2>
+    <div class="cards-grid">
+      <app-dashboard-card
+        title="Tổng số lớp"
+        [value]="45"
+        icon="📚"
+        color="primary">
+      </app-dashboard-card>
+      <app-dashboard-card
+        title="Giáo viên"
+        [value]="120"
+        icon="👨‍🏫"
+        color="success">
+      </app-dashboard-card>
+      <app-dashboard-card
+        title="Học sinh"
+        [value]="1500"
+        icon="👨‍🎓"
+        color="warning">
+      </app-dashboard-card>
+      <app-dashboard-card
+        title="Môn học"
+        [value]="25"
+        icon="📖"
+        color="danger">
+      </app-dashboard-card>
+    </div>
+  </section>
+
+  <!-- Section: Table -->
+  <section class="demo-section">
+    <h2>Table</h2>
+    <table class="table">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Tên lớp</th>
+          <th>Khối</th>
+          <th>GVCN</th>
+          <th>Thao tác</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>1</td>
+          <td>10A1</td>
+          <td>Khối 10</td>
+          <td>Nguyễn Văn A</td>
+          <td class="actions">
+            <button class="btn btn-warning">Sửa</button>
+            <button class="btn btn-danger">Xóa</button>
+          </td>
+        </tr>
+        <tr>
+          <td>2</td>
+          <td>10A2</td>
+          <td>Khối 10</td>
+          <td>Trần Thị B</td>
+          <td class="actions">
+            <button class="btn btn-warning">Sửa</button>
+            <button class="btn btn-danger">Xóa</button>
+          </td>
+        </tr>
+        <tr>
+          <td>3</td>
+          <td>11A1</td>
+          <td>Khối 11</td>
+          <td>Lê Văn C</td>
+          <td class="actions">
+            <button class="btn btn-warning">Sửa</button>
+            <button class="btn btn-danger">Xóa</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- Section: Form -->
+  <section class="demo-section">
+    <h2>Form Elements</h2>
+    <div class="form-demo">
+      <div class="form-group">
+        <label>Text Input</label>
+        <input type="text" class="form-control" placeholder="Nhập văn bản...">
+      </div>
+      <div class="form-group">
+        <label>Select</label>
+        <select class="form-control">
+          <option value="">-- Chọn --</option>
+          <option value="1">Option 1</option>
+          <option value="2">Option 2</option>
+          <option value="3">Option 3</option>
+        </select>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Date</label>
+          <input type="date" class="form-control">
+        </div>
+        <div class="form-group">
+          <label>Time</label>
+          <input type="time" class="form-control">
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<!-- Schedule Modal -->
+<app-schedule-modal
+  [isOpen]="showModal"
+  [mode]="modalMode"
+  (close)="closeModal()">
+</app-schedule-modal>
+
